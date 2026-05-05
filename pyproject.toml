@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal-rag-pipeline"
+version = "0.1.0"
+description = "Production-ready legal RAG pipeline with offline and OpenAI modes."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Codex" }
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "qdrant-client>=1.9.0",
+  "PyMuPDF>=1.24.0",
+  "python-docx>=1.1.0",
+  "Pillow>=10.0.0"
+]
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0"
+]
+local = [
+  "sentence-transformers>=3.0.0",
+  "llama-cpp-python>=0.2.90"
+]
+openai = [
+  "openai>=1.40.0"
+]
+ocr = [
+  "rapidocr-onnxruntime>=1.3.24",
+  "pytesseract>=0.3.10"
+]
+dev = [
+  "pytest>=8.0.0"
+]
+
+[project.scripts]
+legal-rag = "legal_rag.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

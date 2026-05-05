@@ -1,0 +1,62 @@
+app:
+  base_dir: .
+  data_dir: ./data
+  uploads_dir: ./data/uploads
+  log_level: INFO
+  cors_origins:
+    - http://localhost:3000
+    - http://127.0.0.1:3000
+  session_history_turns: 6
+
+storage:
+  collection_name: legal_rag_chunks
+  qdrant_mode: local
+  qdrant_path: ./data/qdrant
+  qdrant_url: null
+  qdrant_api_key: null
+  keyword_index_path: ./data/keyword_index.sqlite3
+
+chunking:
+  chunk_size_chars: 1600
+  chunk_overlap_chars: 250
+  min_chunk_chars: 120
+
+retrieval:
+  dense_top_k: 12
+  keyword_top_k: 12
+  final_top_k: 6
+  max_context_chunks: 6
+  rrf_k: 60
+
+ingestion:
+  enable_ocr: true
+  supported_extensions:
+    - .pdf
+    - .txt
+    - .md
+    - .docx
+    - .csv
+    - .png
+    - .jpg
+    - .jpeg
+    - .tiff
+    - .bmp
+
+embeddings:
+  provider: local
+  local_model_name: BAAI/bge-small-en-v1.5
+  local_device: cpu
+  batch_size: 8
+  normalize: true
+  openai_model: text-embedding-3-small
+  openai_dimensions: null
+
+llm:
+  provider: local
+  local_model_path: ./models/gemma-3-4b-it-q4_0.gguf
+  local_chat_format: gemma
+  local_n_ctx: 2048
+  local_n_gpu_layers: 0
+  temperature: 0.1
+  max_output_tokens: 400
+  openai_model: gpt-4.1-mini
